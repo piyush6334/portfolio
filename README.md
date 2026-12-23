@@ -23,7 +23,8 @@
   stores with chunk-level source attribution; end-to-end query latency under 1.5 s.
 - Dockerized services, logging of every agent action and reranker score, and a React monitoring dashboard.
 
-*(Company code, not public.)*
+*(Company code, not public.)* Architecture write-up with diagrams and design choices:
+[Agentic-RAG-Document-Intelligence](https://github.com/piyush6334/Agentic-RAG-Document-Intelligence)
 
 ### Driver Monitoring System · navAjna Technologies, Mercedes-Benz program (Sep 2024 – Jul 2025)
 - Real-time CNN and YOLO models for in-cabin driver monitoring, validated against Euro NCAP and
