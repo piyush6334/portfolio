@@ -24,7 +24,7 @@
 - Dockerized services, logging of every agent action and reranker score, and a React monitoring dashboard.
 
 *(Company code, not public.)* Architecture write-up with diagrams and design choices:
-[Agentic-RAG-Document-Intelligence](https://github.com/piyush6334/Agentic-RAG-Document-Intelligence)
+[docs/docflow-architecture.md](https://github.com/piyush6334/Agentic-RAG-Document-Intelligence/blob/main/docs/docflow-architecture.md)
 
 ### Driver Monitoring System · navAjna Technologies, Mercedes-Benz program (Sep 2024 – Jul 2025)
 - Real-time CNN and YOLO models for in-cabin driver monitoring, validated against Euro NCAP and
@@ -33,6 +33,20 @@
   Dockerized deployment with R&D teams in Oman and Germany.
 
 *(Company code, not public.)*
+
+## Shipped
+
+### Doc Intel: cited answers from your documents (Dec 2026)
+Local hybrid retrieval that lets an AI agent (Claude Code, Codex, Cursor) answer questions from PDFs,
+Word files and notes with a page citation for every fact, and say "not found" instead of guessing.
+- Own BM25 (with stemming) + dense embeddings (bge-small via fastembed), fused with Reciprocal Rank
+  Fusion, optional cross-encoder rerank; page-aware chunking and an incremental index.
+- Measured on BEIR SciFact (nDCG@10): BM25 0.673 · dense 0.706 · **hybrid 0.714**. The MiniLM reranker
+  scored 0.671 there, which is reported in the README rather than hidden.
+- Runs on a laptop CPU with no API keys or vector database. pytest suite with GitHub Actions CI.
+
+**Code (MIT):** [Agentic-RAG-Document-Intelligence](https://github.com/piyush6334/Agentic-RAG-Document-Intelligence) ·
+**Packaged agent skill (paid):** [Agensi listing](https://agensi.io/skills/doc-intel-cited-answers-from-your-pdfs-docs)
 
 ## 2027 build log
 
